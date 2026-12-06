@@ -4,6 +4,7 @@ import type { Role } from '../identity/types'
 import type { LogTicketRequest, Ticket, TicketStatus } from '../tickets/types'
 import { Button } from '../../components/Button'
 import { FeedbackMessage } from '../../components/FeedbackMessage'
+import { Footer } from '../../components/Footer'
 import { TextField } from '../../components/Field'
 import { TicketForm } from '../tickets/TicketForm'
 import { TicketTable } from '../tickets/TicketTable'
@@ -110,7 +111,10 @@ export const DemoPage = () => {
             <h1 className="max-w-xl font-display text-5xl leading-[1.04] sm:text-6xl xl:text-7xl">See support from both sides.</h1>
             <p className="max-w-lg text-lg leading-8 text-white/75">Sign in as a client to log a request, or as an engineer to work through the team queue.</p>
           </div>
-          <p className="relative mt-auto pt-2 text-sm text-white/60">All demo tickets are fictional and stay in this browser.</p>
+          <div className="relative mt-auto flex flex-col gap-2 pt-2 text-sm leading-5 text-white/75 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-4">
+            <p>All demo tickets are fictional and stay in this browser.</p>
+            <Footer />
+          </div>
         </section>
 
         <main className="login-form-panel flex items-start justify-center px-5 py-6 sm:px-8 lg:items-center lg:justify-end lg:overflow-y-auto lg:py-4 lg:pr-10 xl:pr-8">
@@ -119,7 +123,7 @@ export const DemoPage = () => {
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-river">Demo account</p>
               <h2 className="font-display text-4xl leading-tight">Welcome.</h2>
               <p className="mt-1 text-ink-muted">Choose either sample account to explore the portal.</p>
-            </div>
+      </div>
             {demoError && <FeedbackMessage>{demoError}</FeedbackMessage>}
             <form onSubmit={signInToDemo} className="flex flex-col gap-3">
               <TextField label="Email" name="email" type="email" autoComplete="username" defaultValue={ENGINEER_EMAIL} required />
@@ -143,7 +147,7 @@ export const DemoPage = () => {
             <Link to="/login" className="text-center text-sm font-bold text-river underline decoration-sky underline-offset-4">Full application: Microsoft sign-in</Link>
           </div>
         </main>
-      </div>
+        </div>
     )
   }
 
@@ -199,6 +203,7 @@ export const DemoPage = () => {
           <TicketForm onSubmit={createTicket} onLogged={addTicket} />
         </aside>
       </main>
+      <Footer className="mx-auto max-w-[1500px] px-4 pb-5 text-ink-muted sm:px-8" />
     </div>
   )
 }

@@ -10,9 +10,11 @@ describe('DemoPage login', () => {
 
     expect(screen.getByLabelText('Email')).toHaveValue('engineer@tss.local')
     expect(screen.getByLabelText('Password')).toHaveValue('Engineer123!')
+    expect(screen.getByRole('link', { name: 'ClaireTech.uk' })).toHaveAttribute('href', 'https://clairetech.uk')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in to demo' }))
 
     expect(screen.getByText('Signed in as demo Engineer')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'ClaireTech.uk' })).toHaveAttribute('href', 'https://clairetech.uk')
   })
 
   it('allows signing in as the client instead', async () => {

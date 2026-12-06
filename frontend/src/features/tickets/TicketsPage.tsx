@@ -4,6 +4,7 @@ import { type Ticket, type TicketStatus } from './types'
 import { useAuth } from '../identity/auth/useAuth'
 import { Button } from '../../components/Button'
 import { FeedbackMessage } from '../../components/FeedbackMessage'
+import { Footer } from '../../components/Footer'
 import { StatusFilter } from './StatusFilter'
 import { SummaryStrip } from './SummaryStrip'
 import { TicketForm } from './TicketForm'
@@ -94,6 +95,7 @@ export const TicketsPage = () => {
           <TicketForm onSubmit={api.log} onLogged={reload} />
         </aside>
       </main>
+      <Footer className="mx-auto max-w-[1500px] px-4 pb-5 text-ink-muted sm:px-8" />
     </div>
   )
 }
