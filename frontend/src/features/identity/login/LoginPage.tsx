@@ -2,6 +2,7 @@ import { Link, Navigate } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import { Button } from '../../../components/Button'
 import { FeedbackMessage } from '../../../components/FeedbackMessage'
+import { Footer } from '../../../components/Footer'
 import { DevLoginForm } from './DevLoginForm'
 
 const PROMISES = [
@@ -33,7 +34,10 @@ export const LoginPage = () => {
             ))}
           </ul>
         </div>
-        <p className="relative mt-auto pt-2 text-sm text-white/60">Serving Greater Manchester and Lancashire.</p>
+        <div className="relative mt-auto pt-2 text-white/75">
+          <p className="text-sm">Serving Greater Manchester and Lancashire.</p>
+          <Footer className="mt-2" />
+        </div>
       </section>
 
       <main className="login-form-panel flex items-start justify-center px-5 pt-4 pb-6 sm:px-8 lg:items-center lg:justify-end lg:overflow-y-auto lg:py-4 lg:pr-10 xl:pr-8">
