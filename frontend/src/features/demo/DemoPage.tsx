@@ -18,9 +18,10 @@ import {
 } from './demoModel'
 
 const ENGINEER_EMAIL = 'engineer@tss.local'
+const ENGINEER_PASSWORD = 'Engineer123!'
 
 const DEMO_ACCOUNTS: { email: string; password: string; role: Role }[] = [
-  { email: ENGINEER_EMAIL, password: 'Engineer123!', role: 'ENGINEER' },
+  { email: ENGINEER_EMAIL, password: ENGINEER_PASSWORD, role: 'ENGINEER' },
   { email: CLIENT_EMAIL, password: 'Client123!', role: 'CLIENT' },
 ]
 
@@ -121,8 +122,8 @@ export const DemoPage = () => {
             </div>
             {demoError && <FeedbackMessage>{demoError}</FeedbackMessage>}
             <form onSubmit={signInToDemo} className="flex flex-col gap-3">
-              <TextField label="Email" name="email" type="email" autoComplete="username" required />
-              <TextField label="Password" name="password" type="password" autoComplete="current-password" required />
+              <TextField label="Email" name="email" type="email" autoComplete="username" defaultValue={ENGINEER_EMAIL} required />
+              <TextField label="Password" name="password" type="password" autoComplete="current-password" defaultValue={ENGINEER_PASSWORD} required />
               <Button type="submit">Sign in to demo</Button>
             </form>
             <aside aria-label="Demo account credentials" className="rounded-2xl border border-sky/50 bg-[#eef9fe] p-4 shadow-[0_8px_24px_rgba(11,38,51,0.06)]">
@@ -130,7 +131,7 @@ export const DemoPage = () => {
               <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                 <div className="grid gap-1">
                   <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-river">Engineer</dt>
-                  <dd className="break-all font-mono text-[13px] leading-5 text-mill">{ENGINEER_EMAIL}<br /><span className="font-bold">Engineer123!</span></dd>
+                  <dd className="break-all font-mono text-[13px] leading-5 text-mill">{ENGINEER_EMAIL}<br /><span className="font-bold">{ENGINEER_PASSWORD}</span></dd>
                 </div>
                 <div className="grid gap-1 border-t border-sky/25 pt-2 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
                   <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-river">Client</dt>
