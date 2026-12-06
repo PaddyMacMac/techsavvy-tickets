@@ -102,7 +102,7 @@ export const DemoPage = () => {
       <div className="login-screen grid min-h-[100dvh] bg-white lg:grid-cols-[1.05fr_0.95fr]">
         <section className="login-hero-panel relative flex min-h-[420px] flex-col justify-start gap-6 overflow-hidden p-6 text-white sm:p-8 lg:min-h-0 lg:p-8 xl:p-9">
           <Link to="/login" aria-label="Tech Savvy Solutions home" className="relative flex w-fit items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky">
-            <img src="/images/tech-savvy-logo-colour.webp" alt="Tech Savvy Solutions" className="h-14 w-auto object-contain sm:h-16" />
+            <img src={`${import.meta.env.BASE_URL}images/tech-savvy-logo-colour.webp`} alt="Tech Savvy Solutions" className="h-14 w-auto object-contain sm:h-16" />
           </Link>
           <div className="relative flex flex-col gap-5">
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-sky">Interactive portfolio demo</p>
@@ -168,7 +168,7 @@ export const DemoPage = () => {
           <section className="portal-hero-splash dashboard-hero relative min-h-64 overflow-hidden rounded-[2rem] px-6 py-8 text-white shadow-[0_24px_55px_rgba(11,38,51,0.2)] sm:px-9 sm:py-10">
             <div className="dashboard-hero-brand relative mb-3 flex flex-wrap items-center justify-between gap-4">
               <Link to="/login" aria-label="Tech Savvy Solutions home" className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky">
-                <img src="/images/tech-savvy-logo-colour.webp" alt="Tech Savvy Solutions" className="h-10 w-auto object-contain sm:h-11" />
+                <img src={`${import.meta.env.BASE_URL}images/tech-savvy-logo-colour.webp`} alt="Tech Savvy Solutions" className="h-10 w-auto object-contain sm:h-11" />
               </Link>
               <span className="rounded-full border border-white/20 bg-mill/40 px-4 py-2 text-sm font-bold text-white">{isEngineer ? 'Engineer view' : 'Client view'}</span>
             </div>

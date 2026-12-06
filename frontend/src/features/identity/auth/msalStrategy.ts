@@ -9,6 +9,7 @@ export interface EntraConfig {
 /** Production sign-in: Microsoft Entra ID, authorisation-code flow with PKCE, by redirect. */
 export const createMsalStrategy = ({ tenantId, clientId }: EntraConfig): AuthStrategy => {
   const scopes = [`api://${clientId}/tickets.access`]
+  const redirectUri = new URL(import.meta.env.BASE_URL, window.location.origin).href
 
   let clientPromise: Promise<PublicClientApplication> | undefined
   const getClient = () =>
@@ -17,7 +18,7 @@ export const createMsalStrategy = ({ tenantId, clientId }: EntraConfig): AuthStr
         auth: {
           clientId,
           authority: `https://login.microsoftonline.com/${tenantId}`,
-          redirectUri: window.location.origin,
+          redirectUri,
         },
         cache: { cacheLocation: 'sessionStorage' },
       })
@@ -53,7 +54,7 @@ export const createMsalStrategy = ({ tenantId, clientId }: EntraConfig): AuthStr
       const msal = await getClient()
       await msal.logoutRedirect({
         account: msal.getActiveAccount() ?? undefined,
-        postLogoutRedirectUri: window.location.origin,
+        postLogoutRedirectUri: redirectUri,
       })
     },
     getAccessToken,

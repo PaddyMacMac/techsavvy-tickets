@@ -19,7 +19,7 @@ export const LoginPage = () => {
     <div className="login-screen grid min-h-[100dvh] bg-white lg:grid-cols-[1.05fr_0.95fr]">
       <section className="login-hero-panel relative flex min-h-[420px] flex-col justify-start gap-6 overflow-hidden p-6 text-white sm:p-8 lg:min-h-0 lg:p-8 xl:p-9">
         <a href="/" aria-label="Tech Savvy Solutions home" className="relative flex w-fit items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky">
-          <img src="/images/tech-savvy-logo-colour.webp" alt="Tech Savvy Solutions" className="h-14 w-auto object-contain sm:h-16" />
+          <img src={`${import.meta.env.BASE_URL}images/tech-savvy-logo-colour.webp`} alt="Tech Savvy Solutions" className="h-14 w-auto object-contain sm:h-16" />
         </a>
         <div className="relative flex flex-col gap-5">
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-sky">Local people. Reliable support.</p>

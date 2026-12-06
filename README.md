@@ -13,7 +13,7 @@ A job-request ticketing app for Tech Savvy Solutions Ltd. Clients can submit req
 
 - **Backend:** Java 25, Spring Boot 4, Spring Modulith (Identity, Ticket, Shared, and Web modules), Spring Security, PostgreSQL, Flyway
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS
-- **Hosting:** Azure Container Apps (API) and Azure Static Web Apps (frontend)
+- **Hosting:** Azure Container Apps (API), Azure Static Web Apps and optionally GitHub Pages (frontend)
 
 ## Preview
 
@@ -39,6 +39,10 @@ The Static Web App hostname can change if the resource is deleted and recreated.
 The Azure website address is generated when the resources are provisioned. The launcher prints the address; see the [deployment guide](docs/DEPLOYMENT-GUIDE.md) for prerequisites, what the launcher changes, verification, and troubleshooting. The public demo link is in the [Live demo](#live-demo) section; the full application at the site root remains Entra-protected.
 
 To reset the live Azure database back to a known sample state, run the script in `dbscripts/azure-reset-and-seed.sql` in IntelliJ with the Azure `tickets` database connection selected. It truncates the live ticket, requester, and company tables and reseeds sample data. Use it only on the Azure database, and update the requester identity values in the script if a different Entra account should own the seeded tickets.
+
+## GitHub Pages
+
+The frontend can also be deployed to GitHub Pages alongside the Azure website. See [GitHub Pages setup](docs/DEPLOYMENT-GUIDE.md#github-pages) for the repository settings, Entra redirect URI and API CORS configuration. GitHub Pages hosts only static files; the full application still requires the Azure API and Entra. The `/demo` route uses fictional browser-only data.
 
 ## Run locally
 
