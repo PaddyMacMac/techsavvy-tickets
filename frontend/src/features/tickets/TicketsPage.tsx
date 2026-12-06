@@ -44,7 +44,7 @@ export const TicketsPage = () => {
           <section className="portal-hero-splash dashboard-hero relative min-h-64 overflow-hidden rounded-[2rem] px-6 py-8 text-white shadow-[0_24px_55px_rgba(11,38,51,0.2)] sm:px-9 sm:py-10">
             <div className="dashboard-hero-brand relative mb-3 flex items-center justify-between gap-3">
               <a href="/" aria-label="Tech Savvy Solutions home" className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky">
-                <img src="/images/tech-savvy-logo-colour.webp" alt="Tech Savvy Solutions" className="h-10 w-auto object-contain sm:h-11" />
+                <img src={`${import.meta.env.BASE_URL}images/tech-savvy-logo-colour.webp`} alt="Tech Savvy Solutions" className="h-10 w-auto object-contain sm:h-11" />
               </a>
               <div className="flex items-center gap-2">
                 <p className="hidden text-right text-sm text-white/80 sm:block">{user?.name}{isEngineer ? ' · Engineer' : ''}</p>

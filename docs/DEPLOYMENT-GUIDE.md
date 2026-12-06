@@ -49,6 +49,18 @@ The demo login runs in the browser and only selects a role for fictional sample 
 
 To give another person access later, use Microsoft Entra ID → **Enterprise applications** → **Tech Savvy Tickets** → **Users and groups**, and assign **Engineer** or **Client**. Invite external users to the tenant first if needed.
 
+## GitHub Pages
+
+GitHub Pages is an additional frontend; it does not replace the Azure Static Web App or host the API. For this repository, the expected site is `https://paddymacmac.github.io/techsavvy-tickets/` and its browser-only demo is at `https://paddymacmac.github.io/techsavvy-tickets/demo`. The workflow also derives the base path from the repository name for forks. Custom domains require a matching build base path and are not configured by this workflow.
+
+1. In GitHub repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+2. Set repository Actions variables `VITE_API_BASE_URL`, `VITE_ENTRA_TENANT_ID`, and `VITE_ENTRA_CLIENT_ID` to the same values used by the Azure frontend. The Azure launcher sets these variables. They are public build-time configuration, not secrets. The Pages workflow fails if any are missing.
+3. In the **Tech Savvy Tickets** Entra app registration, under **Authentication → Single-page application**, add `https://paddymacmac.github.io/techsavvy-tickets/` as a redirect URI. Keep the existing Azure and localhost URIs.
+4. Add `https://paddymacmac.github.io` to the API Container App's `CORS_ALLOWED_ORIGINS`, as a comma-separated list alongside the existing Azure Static Web App origin, with no trailing slashes. For example, in Azure Portal open the API Container App → **Containers**, edit that environment variable, and deploy a new revision. Do not remove the Azure origin. For a fork, use its actual Pages origin and redirect URI.
+5. After these changes are on `main`, run **Deploy frontend to GitHub Pages** from GitHub Actions, or push a frontend change to `main`. Verify the workflow succeeded, then open the site and try the demo and Entra sign-in.
+
+The existing launcher preserves the configuration of an existing API Container App, including CORS. If the API is recreated, its initial Bicep configuration contains only the Azure website origin, so add the Pages origin again. Entra and CORS must be configured before the Pages full app can access the API; the demo does not need them.
+
 ## Normal development
 
 - Develop and test locally using the instructions in the root [README](../README.md).
